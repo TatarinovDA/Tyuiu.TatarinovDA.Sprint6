@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Globalization; 
 using tyuiu.cources.programming.interfaces.Sprint6;
 
 namespace Tyuiu.TatarinovDA.Sprint6.Task5.V8.Lib
@@ -19,11 +20,13 @@ namespace Tyuiu.TatarinovDA.Sprint6.Task5.V8.Lib
 
             foreach (string line in lines)
             {
-                string[] parts = line.Split(new char[] { ' ', ';', ',' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] parts = line.Split(new char[] { ' ', '\t', ';' }, StringSplitOptions.RemoveEmptyEntries);
 
                 foreach (string part in parts)
                 {
-                    if (double.TryParse(part, out double number))
+                    string cleanPart = part.Replace(',', '.');
+
+                    if (double.TryParse(cleanPart, NumberStyles.Any, CultureInfo.InvariantCulture, out double number))
                     {
                         if (number < 0)
                         {
