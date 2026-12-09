@@ -23,7 +23,7 @@ namespace Tyuiu.TatarinovDA.Sprint6.Task0.V10
 
                 double x = Convert.ToDouble(textBoxIn.Text);
 
-                double result = ds.Calculate(x);
+                double result = ds.Calculate((int)x);
 
                 textBoxOut.Text = result.ToString();
             }
