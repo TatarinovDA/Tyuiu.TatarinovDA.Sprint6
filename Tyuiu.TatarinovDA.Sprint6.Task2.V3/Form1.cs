@@ -15,7 +15,6 @@ namespace Tyuiu.TatarinovDA.Sprint6.Task2.V3
                 DataService ds = new DataService();
                 double[] values = ds.GetMassFunction(-5, 5);
 
-                // Ќастраиваем колонки DataGridView программно (если не сделали это в конструкторе)
             dataGridViewResult.Columns.Clear();
             dataGridViewResult.Columns.Add("x", "x");
             dataGridViewResult.Columns.Add("fx", "F(x)");
@@ -24,7 +23,6 @@ namespace Tyuiu.TatarinovDA.Sprint6.Task2.V3
             int currentX = -5;
             foreach (double val in values)
             {
-                // ƒобавл€ем новую строку с двум€ значени€ми
                 dataGridViewResult.Rows.Add(currentX, val);
                 currentX++;
             }
